@@ -1,0 +1,54 @@
+bundle:
+  name: amey-genie
+
+sync:
+  exclude:
+    - "**/__pycache__/**"
+    - "**/.git/**"
+
+variables:
+  catalog:
+    default: "serverless_stable_1acr1x_catalog"
+  schema:
+    default: "amey_dev"
+  warehouse_id:
+    default: "4484f27c707c5a31"
+
+resources:
+  jobs:
+    create_genie:
+      name: "[${bundle.target}] Amey Genie - Full Setup"
+      tasks:
+        - task_key: "create_tables"
+          notebook_task:
+            notebook_path: ./notebooks/01_amey_genie_setup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+          environment_key: default
+        - task_key: "create_genie_space"
+          notebook_task:
+            notebook_path: ./notebooks/02_create_amey_genie_space.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              warehouse_id: ${var.warehouse_id}
+          environment_key: default
+          depends_on:
+            - task_key: "create_tables"
+      environments:
+        - environment_key: default
+          spec:
+            client: "2"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://fevm-serverless-stable-1acr1x.cloud.databricks.com
+      profile: fe-vm-serverless-stable-1acr1x
+    variables:
+      catalog: "serverless_stable_1acr1x_catalog"
+      schema: "amey_dev"
+      warehouse_id: "4484f27c707c5a31"
