@@ -13,6 +13,11 @@
 
 # COMMAND ----------
 
+# MAGIC %md
+# MAGIC this is for demo
+
+# COMMAND ----------
+
 # DBTITLE 1,Configuration
 dbutils.widgets.text("catalog", "serverless_stable_1acr1x_catalog")
 dbutils.widgets.text("schema",  "amey_dev")
